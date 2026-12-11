@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine.UIElements;
@@ -63,7 +64,7 @@ namespace Pawlygon.FaceTracking.Editor
 
             if (avatar == null)
             {
-                issues.Error("Not on an avatar.", "Place this inside an object with a VRC Avatar Descriptor.");
+                AddNotOnAvatar(Component.transform, issues);
             }
             else if (!onAvatar)
             {
@@ -81,6 +82,62 @@ namespace Pawlygon.FaceTracking.Editor
                 if (!issues.Marks.Contains(mark)) mark.Hide();
             }
             lastMarks = issues.Marks;
+        }
+
+        /// <summary>
+        /// What's missing and where, in the message itself: the object it's inside of has no VRC Avatar Descriptor.
+        /// It also says where the scene's avatars are, and names a prefab whose file is gone, since that's often the
+        /// avatar. The prefab file on its own isn't a mistake, so that only gets a note.
+        /// </summary>
+        internal static void AddNotOnAvatar(UnityEngine.Transform component, FTIssues issues)
+        {
+            const string why = "Face tracking is set up on the avatar this component is inside of: the object with the VRC Avatar Descriptor. " +
+                               "None of this object's parents has one.";
+
+            // Selected in the Project window, or opened on its own or inside another prefab that isn't an avatar
+            if (EditorUtility.IsPersistent(component) || UnityEditor.SceneManagement.PrefabStageUtility.GetPrefabStage(component.gameObject) != null)
+            {
+                issues.Info("This is a prefab that isn't on an avatar yet. It's set up once it's inside an avatar in a scene.",
+                    "Nothing is wrong with it. " + why);
+                return;
+            }
+
+            var root = component.root;
+            if (root == component)
+            {
+                issues.Error("Not inside an avatar. Move this inside the object that has the VRC Avatar Descriptor.", why);
+            }
+            else
+            {
+                issues.Error($"Not inside an avatar: '{root.name}' has no VRC Avatar Descriptor. Move this inside your avatar, " +
+                             $"or add a VRC Avatar Descriptor to '{root.name}'.", why, ("Select", () => Select(root.gameObject)));
+            }
+
+            var scene = component.gameObject.scene;
+            if (!scene.IsValid()) return;
+
+            // Where the avatars are, in case this ended up next to one instead of inside it
+            var avatars = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<VRCAvatarDescriptor>(true)).ToList();
+            if (avatars.Count == 1)
+            {
+                var only = avatars[0];
+                issues.Info($"The avatar in this scene is '{only.name}'.", "It's the object with the VRC Avatar Descriptor.", ("Select", () => Select(only.gameObject)));
+            }
+            else if (avatars.Count > 1)
+            {
+                const int shown = 10;
+                issues.Info("The avatars in this scene are " + string.Join(", ", avatars.Take(shown).Select(a => $"'{a.name}'")) +
+                            (avatars.Count > shown ? $" and {avatars.Count - shown} more." : "."),
+                    "They're the objects with a VRC Avatar Descriptor.");
+            }
+
+            foreach (var missing in scene.GetRootGameObjects().Where(PrefabUtility.IsPrefabAssetMissing))
+            {
+                var broken = missing;
+                issues.Warning($"'{broken.name}' in this scene is a missing prefab. If that was your avatar, its prefab file isn't in the project.",
+                    "Unity shows it in the Hierarchy as Missing Prefab. Import the file it came from to get the avatar back.",
+                    ("Select", () => Select(broken)));
+            }
         }
 
         protected static void Select(UnityEngine.Object target)

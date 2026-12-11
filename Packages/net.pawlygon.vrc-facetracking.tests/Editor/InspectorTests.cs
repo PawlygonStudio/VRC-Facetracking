@@ -34,6 +34,38 @@ namespace Pawlygon.FaceTracking.Editor.Tests
         }
 
         [Test]
+        public void OutsideAnAvatarTheMessageSaysWhatIsMissing()
+        {
+            // The prefab dropped inside a model that has no avatar descriptor
+            var model = new UnityEngine.GameObject("Chalo");
+            var holder = new UnityEngine.GameObject("Face Tracking");
+            holder.transform.SetParent(model.transform, false);
+            try
+            {
+                var issues = new FTIssues();
+                FTComponentEditor<PawlygonFaceTracking>.AddNotOnAvatar(holder.transform, issues);
+                Assert.That(issues.Key, Does.Contain("VRC Avatar Descriptor").And.Contain("'Chalo'"));
+
+                // At the top of the scene there's no parent to name
+                var alone = new FTIssues();
+                FTComponentEditor<PawlygonFaceTracking>.AddNotOnAvatar(model.transform, alone);
+                Assert.That(alone.Key, Does.Contain("VRC Avatar Descriptor").And.Not.Contain("'Chalo'"));
+
+                // An avatar elsewhere in the scene is pointed out
+                using (var avatar = new TestAvatar("The Real Avatar"))
+                {
+                    var withAvatar = new FTIssues();
+                    FTComponentEditor<PawlygonFaceTracking>.AddNotOnAvatar(holder.transform, withAvatar);
+                    Assert.That(withAvatar.Key, Does.Contain("'The Real Avatar'"));
+                }
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(model);
+            }
+        }
+
+        [Test]
         public void SetupWarningsSayWhichSettingTheyAreAbout()
         {
             using (var avatar = new TestAvatar())
