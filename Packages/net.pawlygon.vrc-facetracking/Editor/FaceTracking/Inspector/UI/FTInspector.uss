@@ -46,6 +46,14 @@
     color: var(--ft-muted);
 }
 
+/* The typing cursor over every field that takes text. Unity 2022 only asks for it on a field's thin padding: the text
+   that fills the field asks for none, so the pointer stayed an arrow and small fields didn't look editable. */
+
+.ft-dark .unity-text-element--inner-input-field-component:enabled,
+.ft-light .unity-text-element--inner-input-field-component:enabled {
+    cursor: text;
+}
+
 /* Title bar overlay. Pawlygon Cyan rgb(0, 187, 213) and Blue rgb(0, 78, 149) come from the Pawlygon.net design tokens. */
 
 .ft-titlebar {

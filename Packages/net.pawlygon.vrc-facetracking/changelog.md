@@ -2,6 +2,7 @@
 
 ## [2.4.1] - Unreleased
 - Fixed: the **Level Names** fields in Face Tracking's Visemes Menu and the name fields next to the toggles in Pupil Emulation's Menu Toggles couldn't be typed in. In 2.4.0 they showed the names but didn't take the keyboard. Toggle Name and Menu Name were not affected.
+- Fixed: the pointer now turns into the typing cursor over every text and number field in our inspectors. It stayed an arrow, which made small fields like the level names look like they couldn't be edited.
 
 ## [2.4.0] - 2026-12-10
 - New: the names our components put in the avatar's menu can be changed, for example to translate them. **Toggle Name** in Face Tracking Guards (Disable Gestures), **Menu Name** and **Level Names** in Face Tracking's Visemes Menu (Visemes, and Full, Medium, Low, Off), and a name next to each toggle in Pupil Emulation's Menu Toggles. An empty name uses the default. A prefab that contains the Pawlygon prefab can set them once for everyone who uses it. The order of the controls in the menu stays the same whatever they're called.
