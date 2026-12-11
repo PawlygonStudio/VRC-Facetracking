@@ -28,8 +28,23 @@ namespace Pawlygon.FaceTracking.Editor
             return HasControl(submenu, parameter, 1) ? null : submenu;
         }
 
-        // The order the controls have in the menu, whichever component adds its own first
-        static readonly string[] ControlOrder = { "Disable Gestures", FTVisemesPlan.VisemesMenuName, "Pupil Tracking", "Pupil Emulation" };
+        public const string DisableGesturesName = "Disable Gestures";
+        public const string PupilTrackingName = "Pupil Tracking";
+        public const string PupilEmulationName = "Pupil Emulation";
+
+        /// <summary>A menu name set in a component, or its default when that's left empty.</summary>
+        public static string Name(string custom, string fallback)
+        {
+            return string.IsNullOrWhiteSpace(custom) ? fallback : custom.Trim();
+        }
+
+        // The order the controls have in the menu, whichever component adds its own first. By parameter, since the
+        // names can be changed.
+        static readonly string[] ControlOrder =
+        {
+            FTGuardDriver.DisableGesturesParameter, FTVisemesPlan.VisemesLevelParameter,
+            FTPupilEmulationPlan.TrackingParameter, FTPupilEmulationPlan.EmulationParameter,
+        };
 
         /// <summary>Puts the generated controls in their fixed order, in the menu and in the submenu they share.</summary>
         public static void Order(VRCExpressionsMenu menu, int depth = 1)
@@ -37,7 +52,13 @@ namespace Pawlygon.FaceTracking.Editor
             if (menu == null) return;
             int Rank(VRCExpressionsMenu.Control control)
             {
-                var rank = System.Array.IndexOf(ControlOrder, control.name);
+                // A submenu has no parameter of its own, so it goes by its first control's
+                var parameter = control.parameter?.name;
+                if (string.IsNullOrEmpty(parameter) && control.subMenu != null)
+                {
+                    parameter = control.subMenu.controls.Select(c => c.parameter?.name).FirstOrDefault(n => !string.IsNullOrEmpty(n));
+                }
+                var rank = System.Array.IndexOf(ControlOrder, parameter);
                 return rank < 0 ? ControlOrder.Length : rank;
             }
             menu.controls = menu.controls.Select((control, index) => (control, index))

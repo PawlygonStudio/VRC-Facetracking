@@ -52,5 +52,11 @@ namespace Pawlygon.FaceTracking
 
         [Tooltip("Submenu of the avatar's main menu that gets the toggles. Created if missing. Leave empty to put them in the main menu.")]
         public string menuName = "Face Tracking";
+
+        [Tooltip("What the Pupil Tracking toggle is called in the menu. Empty uses Pupil Tracking.")]
+        public string pupilTrackingName = "Pupil Tracking";
+
+        [Tooltip("What the Pupil Emulation toggle is called in the menu. Empty uses Pupil Emulation.")]
+        public string pupilEmulationName = "Pupil Emulation";
     }
 }

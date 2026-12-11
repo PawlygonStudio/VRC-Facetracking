@@ -76,8 +76,8 @@ namespace Pawlygon.FaceTracking.Editor
             // Set by the owner's driver and synced, like Face Tracking Guards does
             FTAvatarAssets.AddParameter(context.Generated.Parameters, FXGuardWriter.BlinkGuardParameter, VRCExpressionParameters.ValueType.Bool, 0, false, true);
 
-            if (plan.TrackingToggle) AddToggle(settings.MenuName, context, "Pupil Tracking", FTPupilEmulationPlan.TrackingParameter, "Eye_Dilatation_Tracking_Icon.png");
-            if (plan.EmulationToggle) AddToggle(settings.MenuName, context, "Pupil Emulation", FTPupilEmulationPlan.EmulationParameter, "Eye_Tracking_Icon.png");
+            if (plan.TrackingToggle) AddToggle(settings.MenuName, context, FTMenu.Name(component.pupilTrackingName, FTMenu.PupilTrackingName), FTPupilEmulationPlan.TrackingParameter, "Eye_Dilatation_Tracking_Icon.png");
+            if (plan.EmulationToggle) AddToggle(settings.MenuName, context, FTMenu.Name(component.pupilEmulationName, FTMenu.PupilEmulationName), FTPupilEmulationPlan.EmulationParameter, "Eye_Tracking_Icon.png");
 
             WarnAboutFakePupils(component, context);
         }

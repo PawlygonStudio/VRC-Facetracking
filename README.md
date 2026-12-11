@@ -72,6 +72,8 @@ Sets up native face tracking on the avatar descriptor when the avatar is built: 
 | Visemes Menu | On | Adds a **Visemes** submenu to the avatar's menu, see below. Needs lip sync set to face tracking visemes, and VRCFury or Modular Avatar. |
 | Visemes Menu > Default Level | Full | The level the menu starts on. The pick is saved. |
 | Visemes Menu > In Menu | `Face Tracking` | Submenu of the avatar's main menu that gets the Visemes submenu. Created if missing. Leave empty to put it in the main menu. |
+| Visemes Menu > Menu Name | `Visemes` | What the submenu is called in the menu. Empty uses the default. |
+| Visemes Menu > Level Names | `Full`, `Medium`, `Low`, `Off` | What each level is called in the submenu, for example to translate them. An empty one uses its default. |
 | Eyes > Eyelids | Face Tracking | **Face Tracking** drives the eyelids with the `EyeClosed` blendshapes. **Keep Existing** leaves the descriptor's eyelid setup. |
 | Eyes > Gaze | Auto | **Auto** uses **Both** with `EyeLook` blendshapes and eye bones set up in the descriptor's Eye Look, **Face Tracking** with only the blendshapes, **Bone Rotation** with only the bones, and leaves it unchanged with neither. |
 | Eyes > Rotation | Keep Existing | How far the eye bones turn, when Gaze rotates them. **Keep Existing** uses the Looking Up/Down/Left/Right from the descriptor's Eye Look section. **Humanoid Rig** works them out from the rig's humanoid eye limits, times the multipliers 1.x used (up x2.8, down x3.5, in and out x2), so the eyes turn as far as they did with 1.x. Only the uploaded avatar gets them. It also changes how far the eyes turn for people without eye tracking. Hold the arrows next to it to preview either one in the Scene view. |
@@ -106,6 +108,7 @@ With VRCFury, gesture layers in a Gesture controller count too when they animate
 | Gestures | On | Drives `FacialExpressionsDisabled` to pause guarded gesture layers. |
 | Disable With Face Tracking | On | Also pauses gestures while VRChat's `UserFaceTracking` is on, whatever the toggle says. |
 | Disabled By Default | On | The **Disable Gestures** menu toggle starts on, so gestures stay paused until it's turned off, like 1.x. Its state is saved. |
+| Toggle Name | `Disable Gestures` | What the toggle is called in the menu, for example to translate it. Empty uses the default. |
 | In Menu | `Face Tracking` | Submenu of the avatar's main menu that gets the **Disable Gestures** toggle. Created if missing. Leave empty to put the toggle in the main menu. |
 | Blinking | On | Includes blink layers when baking guards. |
 | Layer lists | Empty | Which layers Bake Guards guards: expression layers left out, gesture layers added anyway, and blink layers left out or added, by name. Set from the inspector's layer list. |
@@ -138,6 +141,7 @@ When the avatar is built, the `EyeDilation` / `EyeConstrict` blendshapes are tak
 | Mood Reactions: Wide Eyes Constrict / Frown Dilation | 70 / 70 | How much each adds. |
 | Menu Toggles: Pupil Tracking | On | Adds the **Pupil Tracking** toggle. Off in the menu ignores the pupil size the headset reports. Needs All Tracking Keys. |
 | Menu Toggles: Pupil Emulation | On | Adds the **Pupil Emulation** toggle. Off in the menu stops the emulated pupil movement. |
+| Menu Toggles: names | `Pupil Tracking`, `Pupil Emulation` | The field next to each toggle is what it's called in the menu. Empty uses the default. |
 | Menu Toggles: In Menu | `Face Tracking` | Submenu of the avatar's main menu that gets the toggles. Created if missing. Leave empty to put them in the main menu. |
 
 Pupil tracking and mood reactions need All Tracking Keys. Each menu toggle is synced, 1 bit. The layer is gated by `EyeTrackingActive`, which is shared with Face Tracking Guards (1 synced bit), and adds a few forwarded parameters: the eyelids, one per eye for pupil tracking (one in all when both eyes share their pupil blendshapes), and two for mood reactions.

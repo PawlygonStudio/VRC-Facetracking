@@ -222,6 +222,25 @@ namespace Pawlygon.FaceTracking.Editor
             return container;
         }
 
+        /// <summary>
+        /// A row with an inspector label and custom content where a field's input would be, so the label lines up
+        /// with the fields around it.
+        /// </summary>
+        public static VisualElement LabeledRow(string label, string tooltip, out VisualElement content)
+        {
+            // A text field's label is what the Inspector lines up; its own input is hidden and the content takes its place
+            var row = new TextField(label) { tooltip = tooltip, focusable = false };
+            row.AddToClassList(BaseField<string>.alignedFieldUssClassName);
+            row.AddToClassList("ft-labeled-row");
+            var input = row.Q(className: TextField.inputUssClassName);
+            if (input != null) input.style.display = DisplayStyle.None;
+
+            content = new VisualElement();
+            content.AddToClassList("ft-labeled-row__content");
+            row.Add(content);
+            return row;
+        }
+
         public static Label Text(string text, params string[] classes)
         {
             var label = new Label(text);

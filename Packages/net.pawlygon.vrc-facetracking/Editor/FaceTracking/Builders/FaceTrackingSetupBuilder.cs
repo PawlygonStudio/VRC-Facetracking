@@ -90,10 +90,10 @@ namespace Pawlygon.FaceTracking.Editor
             if (menu == null) return;
 
             var icon = FTMenu.Icon("Visemes_Icon.png");
-            var levels = context.Generated.GetSubmenu(menu, FTVisemesPlan.VisemesMenuName, icon);
+            var levels = context.Generated.GetSubmenu(menu, FTVisemesPlan.MenuLabel(component), icon);
             foreach (var level in FTVisemesPlan.Levels)
             {
-                var control = FTAvatarAssets.CreateControl(level.ToString(), VRCExpressionsMenu.Control.ControlType.Toggle, FTVisemesPlan.VisemesLevelParameter, icon);
+                var control = FTAvatarAssets.CreateControl(FTVisemesPlan.LevelName(component, level), VRCExpressionsMenu.Control.ControlType.Toggle, FTVisemesPlan.VisemesLevelParameter, icon);
                 control.value = (int)level;
                 levels.controls.Add(control);
             }

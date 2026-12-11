@@ -28,6 +28,9 @@ namespace Pawlygon.FaceTracking
         [Tooltip("Submenu of the avatar's main menu that gets the toggle. Created if missing. Leave empty to put the toggle in the main menu.")]
         public string menuName = "Face Tracking";
 
+        [Tooltip("What the toggle is called in the menu. Empty uses Disable Gestures.")]
+        public string disableGesturesName = "Disable Gestures";
+
         [Tooltip("Include blink layers when baking guards. EyeTrackingActive is driven whenever an animator reads it.")]
         public bool guardBlinking = true;
 

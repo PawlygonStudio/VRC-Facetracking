@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.4.0] - 2026-12-10
+- New: the names our components put in the avatar's menu can be changed, for example to translate them. **Toggle Name** in Face Tracking Guards (Disable Gestures), **Menu Name** and **Level Names** in Face Tracking's Visemes Menu (Visemes, and Full, Medium, Low, Off), and a name next to each toggle in Pupil Emulation's Menu Toggles. An empty name uses the default. A prefab that contains the Pawlygon prefab can set them once for everyone who uses it. The order of the controls in the menu stays the same whatever they're called.
+- A component that isn't inside an avatar now says what's missing: which object has no VRC Avatar Descriptor, with a button to select it. Before, it only said "Not on an avatar." and the rest was in a tooltip. It also says which objects in the scene are avatars, and points out a prefab whose file is gone, since that's often the avatar. The prefab file selected on its own no longer shows an error, only a note that it isn't on an avatar yet, and its settings can be changed there instead of being greyed out.
+- Fixed: on a narrow Inspector, the badges in a card's title no longer run under its checkbox. They go on their own line.
+
 ## [2.3.0] - 2026-11-27
 - New: **tongue morphs**. Face Tracking now drives `TongueUpRightMorph`, `TongueUpLeftMorph`, `TongueDownRightMorph` and `TongueDownLeftMorph` (or SRanipal's `Tongue_UpRight_Morph` spelling) when the avatar has them. They're the corrections for the tongue pointing two ways at once, and face tracking has no key for them, so each is driven by its two direction keys multiplied: nothing while the tongue points one way, fully on when it points fully both ways. They follow the multipliers of those two keys and are listed under the tongue keys in the Tracking Keys list. **Tongue Morphs** (Auto / Off) only shows on avatars that have them. A manual fix for the same blendshape in Blendshape Fixes keeps driving it.
 

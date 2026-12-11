@@ -110,7 +110,7 @@ namespace Pawlygon.FaceTracking.Editor
             var submenu = context.Generated.GetSubmenu(menuName, icon);
             if (submenu.controls.Any(c => c.parameter?.name == FTGuardDriver.DisableGesturesParameter)) return;
 
-            submenu.controls.Add(FTAvatarAssets.CreateControl("Disable Gestures", VRCExpressionsMenu.Control.ControlType.Toggle,
+            submenu.controls.Add(FTAvatarAssets.CreateControl(FTMenu.Name(component.disableGesturesName, FTMenu.DisableGesturesName), VRCExpressionsMenu.Control.ControlType.Toggle,
                 FTGuardDriver.DisableGesturesParameter, AssetDatabase.LoadAssetAtPath<Texture2D>(IconsFolder + "Gestures_Disable_Icon.png")));
             EditorUtility.SetDirty(submenu);
         }
