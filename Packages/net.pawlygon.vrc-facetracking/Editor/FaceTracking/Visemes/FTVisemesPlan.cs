@@ -23,6 +23,33 @@ namespace Pawlygon.FaceTracking.Editor
 
         public const string VisemesMenuName = "Visemes";
 
+        /// <summary>What the Visemes submenu is called in the menu: the component's name for it, or Visemes.</summary>
+        public static string MenuLabel(PawlygonFaceTracking component) => FTMenu.Name(component.visemesName, VisemesMenuName);
+
+        /// <summary>The component field that holds a level's menu name.</summary>
+        public static string LevelNameField(FTVisemesLevel level)
+        {
+            switch (level)
+            {
+                case FTVisemesLevel.Medium: return nameof(PawlygonFaceTracking.visemesMediumName);
+                case FTVisemesLevel.Low: return nameof(PawlygonFaceTracking.visemesLowName);
+                case FTVisemesLevel.Off: return nameof(PawlygonFaceTracking.visemesOffName);
+                default: return nameof(PawlygonFaceTracking.visemesFullName);
+            }
+        }
+
+        /// <summary>What a level is called in the menu: the component's name for it, or the level's own.</summary>
+        public static string LevelName(PawlygonFaceTracking component, FTVisemesLevel level)
+        {
+            switch (level)
+            {
+                case FTVisemesLevel.Medium: return FTMenu.Name(component.visemesMediumName, level.ToString());
+                case FTVisemesLevel.Low: return FTMenu.Name(component.visemesLowName, level.ToString());
+                case FTVisemesLevel.Off: return FTMenu.Name(component.visemesOffName, level.ToString());
+                default: return FTMenu.Name(component.visemesFullName, level.ToString());
+            }
+        }
+
         /// <summary>The levels, in menu order.</summary>
         public static readonly FTVisemesLevel[] Levels = { FTVisemesLevel.Full, FTVisemesLevel.Medium, FTVisemesLevel.Low, FTVisemesLevel.Off };
 

@@ -3,6 +3,7 @@ using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 using VRC.SDK3.Avatars.Components;
+using VRC.SDK3.Avatars.ScriptableObjects;
 using VRC.SDKBase;
 using BlendshapesSet = VRC.SDK3.Avatars.Components.VRCAvatarDescriptor.FaceTrackingBlendshapesSet;
 
@@ -74,6 +75,63 @@ namespace Pawlygon.FaceTracking.Editor.Tests
             Assert.That((component.visemesMenu, component.visemesDefault, component.menuName), Is.EqualTo((false, FTVisemesLevel.Off, "Settings")));
             Assert.That((pupils.pupilTrackingToggle, pupils.pupilEmulationToggle, pupils.menuName), Is.EqualTo((false, true, "Settings")));
             Assert.That(FTLegacyToggles.Visemes(component, avatar.Root).Legacy, Is.Null);
+        }
+
+        [Test]
+        public void MenuNamesAreTheComponentsOwnOrTheDefaults()
+        {
+            Assert.That(FTMenu.Name(null, "Visemes"), Is.EqualTo("Visemes"));
+            Assert.That(FTMenu.Name("  ", "Visemes"), Is.EqualTo("Visemes"));
+            Assert.That(FTMenu.Name(" \u53e3 ", "Visemes"), Is.EqualTo("\u53e3"));
+
+            Assert.That(FTVisemesPlan.MenuLabel(component), Is.EqualTo("Visemes"));
+            Assert.That(FTVisemesPlan.Levels.Select(l => FTVisemesPlan.LevelName(component, l)), Is.EqualTo(new[] { "Full", "Medium", "Low", "Off" }));
+            Assert.That(avatar.Add<PawlygonFTGuards>().disableGesturesName, Is.EqualTo(FTMenu.DisableGesturesName));
+            var pupils = avatar.Add<PawlygonFTPupilEmulation>();
+            Assert.That((pupils.pupilTrackingName, pupils.pupilEmulationName), Is.EqualTo((FTMenu.PupilTrackingName, FTMenu.PupilEmulationName)));
+
+            component.visemesName = "\u53e3";
+            component.visemesLowName = "\u5f31";
+            component.visemesOffName = "";
+            Assert.That(FTVisemesPlan.MenuLabel(component), Is.EqualTo("\u53e3"));
+            Assert.That(FTVisemesPlan.Levels.Select(l => FTVisemesPlan.LevelName(component, l)), Is.EqualTo(new[] { "Full", "Medium", "\u5f31", "Off" }));
+
+            // Every level has its own field
+            Assert.That(FTVisemesPlan.Levels.Select(FTVisemesPlan.LevelNameField).Distinct().Count(), Is.EqualTo(4));
+        }
+
+        [Test]
+        public void TheMenuOrderDoesNotDependOnTheNames()
+        {
+            VRCExpressionsMenu.Control Control(string name, string parameter)
+            {
+                return FTAvatarAssets.CreateControl(name, VRCExpressionsMenu.Control.ControlType.Toggle, parameter, null);
+            }
+
+            var menu = ScriptableObject.CreateInstance<VRCExpressionsMenu>();
+            var levels = ScriptableObject.CreateInstance<VRCExpressionsMenu>();
+            try
+            {
+                levels.controls.Add(Control("\u5168\u90e8", FTVisemesPlan.VisemesLevelParameter));
+                var visemes = FTAvatarAssets.CreateControl("\u53e3", VRCExpressionsMenu.Control.ControlType.SubMenu, "", null);
+                visemes.subMenu = levels;
+
+                // Added out of order, under names that aren't the defaults
+                menu.controls.Add(Control("Emulation", FTPupilEmulationPlan.EmulationParameter));
+                menu.controls.Add(visemes);
+                menu.controls.Add(Control("Something Else", "Other/Parameter"));
+                menu.controls.Add(Control("Tracking", FTPupilEmulationPlan.TrackingParameter));
+                menu.controls.Add(Control("Gestures", FTGuardDriver.DisableGesturesParameter));
+
+                FTMenu.Order(menu, 0);
+
+                Assert.That(menu.controls.Select(c => c.name), Is.EqualTo(new[] { "Gestures", "\u53e3", "Tracking", "Emulation", "Something Else" }));
+            }
+            finally
+            {
+                Object.DestroyImmediate(menu);
+                Object.DestroyImmediate(levels);
+            }
         }
 
         [Test]

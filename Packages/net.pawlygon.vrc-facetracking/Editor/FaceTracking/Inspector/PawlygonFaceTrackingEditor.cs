@@ -136,6 +136,24 @@ namespace Pawlygon.FaceTracking.Editor
             visemesBody.Add(visemesNote);
             visemesBody.Add(new PropertyField(serializedObject.FindProperty(nameof(PawlygonFaceTracking.visemesDefault)), "Default Level"));
             visemesBody.Add(new PropertyField(serializedObject.FindProperty(nameof(PawlygonFaceTracking.menuName)), "In Menu"));
+            visemesBody.Add(new PropertyField(serializedObject.FindProperty(nameof(PawlygonFaceTracking.visemesName)), "Menu Name"));
+
+            // What each level is called in the menu, with how much of the visemes it plays under it
+            visemesBody.Add(FTUI.LabeledRow("Level Names", "What each level is called in the Visemes submenu. An empty one uses its own name.", out var levelNames));
+            foreach (var level in FTVisemesPlan.Levels)
+            {
+                var percent = Mathf.RoundToInt(FTVisemesPlan.LevelWeight(level) * 100f);
+                var cell = new VisualElement();
+                cell.AddToClassList("ft-level");
+                var levelName = new TextField
+                {
+                    tooltip = $"What the {level} level is called in the menu. It plays visemes at {percent}% of their strength while face tracking is active. Empty uses {level}.",
+                };
+                levelName.BindProperty(serializedObject.FindProperty(FTVisemesPlan.LevelNameField(level)));
+                cell.Add(levelName);
+                cell.Add(FTUI.Text($"{percent}%", "ft-level__percent"));
+                levelNames.Add(cell);
+            }
             visemesBody.Add(visemesParameters.Element);
             visemes.Add(visemesBody);
 
@@ -263,7 +281,7 @@ namespace Pawlygon.FaceTracking.Editor
 
             // The 2.1 component's settings can't be edited here
             visemesBody.SetEnabled(settings.Menu && settings.Legacy == null);
-            visemesNote.text = VisemesNote(settings);
+            visemesNote.text = VisemesNote(settings, FTVisemesPlan.MenuLabel(Component));
 
             var count = plan.VisemeSets.Sum(s => s.Visemes);
             var bits = plan.SyncedBits;
@@ -291,13 +309,6 @@ namespace Pawlygon.FaceTracking.Editor
             {
                 if (!plan.AddsVisemesMenu) return;
 
-                container.Add(FTUI.Text("Levels", "ft-group-title"));
-                container.Add(FTUI.Chips(FTVisemesPlan.Levels.Select(level =>
-                {
-                    var percent = Mathf.RoundToInt(FTVisemesPlan.LevelWeight(level) * 100f);
-                    return ($"{level} {percent}%", $"Visemes play at {percent}% of their strength while face tracking is active.");
-                })));
-
                 container.Add(FTUI.Text("Parameters", "ft-group-title"));
                 container.Add(FTUI.Chips(new[]
                 {
@@ -310,11 +321,11 @@ namespace Pawlygon.FaceTracking.Editor
         }
 
         /// <summary>What visemes do with these settings, and where the menu that changes it is.</summary>
-        static string VisemesNote(FTLegacyToggles.VisemeSettings settings)
+        static string VisemesNote(FTLegacyToggles.VisemeSettings settings, string menuLabel)
         {
             if (!settings.Menu) return "Visemes always play in full, on top of the tracked mouth.";
 
-            var where = $"The Visemes submenu in {FTMenu.Describe(settings.MenuName)} picks how much of them plays while face tracking is active.";
+            var where = $"The {menuLabel} submenu in {FTMenu.Describe(settings.MenuName)} picks how much of them plays while face tracking is active.";
             switch (settings.Default)
             {
                 case FTVisemesLevel.Full:

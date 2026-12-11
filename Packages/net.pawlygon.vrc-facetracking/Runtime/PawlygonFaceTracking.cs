@@ -157,5 +157,20 @@ namespace Pawlygon.FaceTracking
 
         [Tooltip("Submenu of the avatar's main menu that gets the Visemes submenu. Created if missing. Leave empty to put it in the main menu.")]
         public string menuName = "Face Tracking";
+
+        [Tooltip("What the Visemes submenu is called in the menu. Empty uses Visemes.")]
+        public string visemesName = "Visemes";
+
+        [Tooltip("What the level that plays visemes in full is called in the menu. Empty uses Full.")]
+        public string visemesFullName = "Full";
+
+        [Tooltip("What the 67% level is called in the menu. Empty uses Medium.")]
+        public string visemesMediumName = "Medium";
+
+        [Tooltip("What the 33% level is called in the menu. Empty uses Low.")]
+        public string visemesLowName = "Low";
+
+        [Tooltip("What the level that turns visemes off is called in the menu. Empty uses Off.")]
+        public string visemesOffName = "Off";
     }
 }

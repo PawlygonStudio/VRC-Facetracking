@@ -646,6 +646,54 @@
     padding: 0 6px;
 }
 
+/* A label with custom content where a field's input would be */
+
+.ft-labeled-row__content {
+    flex-direction: row;
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+/* The viseme levels' menu names: one small field per level, with what the level does under it */
+
+.ft-level {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    min-width: 0;
+    margin-right: 2px;
+}
+
+.ft-level > .unity-text-field {
+    margin: 0;
+}
+
+.ft-level__percent {
+    margin: 0;
+    padding: 0;
+    font-size: 10px;
+    color: var(--ft-muted);
+    -unity-text-align: upper-center;
+}
+
+/* A menu toggle's switch, then what it's called in the menu */
+
+.ft-toggle-name {
+    flex-direction: row;
+    align-items: center;
+}
+
+.ft-toggle-name__toggle {
+    flex-grow: 0;
+    flex-shrink: 0;
+}
+
+.ft-toggle-name__name {
+    flex-grow: 1;
+    flex-shrink: 1;
+    margin: 0 0 0 4px;
+}
+
 /* A problem's icon next to its setting */
 
 .ft-mark {

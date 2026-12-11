@@ -57,6 +57,7 @@ namespace Pawlygon.FaceTracking.Editor
             gestureBody.Add(new PropertyField(serializedObject.FindProperty(nameof(PawlygonFTGuards.disableWithFaceTracking)), "Disable With Face Tracking"));
             gestureBody.Add(new PropertyField(serializedObject.FindProperty(nameof(PawlygonFTGuards.gesturesDisabledByDefault)), "Disabled By Default"));
             gestureBody.Add(new PropertyField(serializedObject.FindProperty(nameof(PawlygonFTGuards.menuName)), "In Menu"));
+            gestureBody.Add(new PropertyField(serializedObject.FindProperty(nameof(PawlygonFTGuards.disableGesturesName)), "Toggle Name"));
             gestures.Add(gestureBody);
 
             var blinking = FTUI.Card(body, "Blinking", out var blinkExtras);
@@ -233,9 +234,10 @@ namespace Pawlygon.FaceTracking.Editor
 
         string GestureSources()
         {
+            var toggle = FTMenu.Name(Component.disableGesturesName, FTMenu.DisableGesturesName);
             return Component.disableWithFaceTracking
-                ? "while the Disable Gestures toggle or UserFaceTracking is on"
-                : "while the Disable Gestures toggle is on";
+                ? $"while the {toggle} toggle or UserFaceTracking is on"
+                : $"while the {toggle} toggle is on";
         }
 
         /// <summary>The Pawlygon VRCFT 1.x parameters this component sets, and from what.</summary>

@@ -86,11 +86,28 @@ namespace Pawlygon.FaceTracking.Editor
             toggleBody = new VisualElement();
             toggleNote = FTUI.Text("", "ft-muted", "ft-card__note");
             toggleBody.Add(toggleNote);
-            toggleBody.Add(Field(nameof(PawlygonFTPupilEmulation.pupilTrackingToggle), "Pupil Tracking"));
-            toggleBody.Add(Field(nameof(PawlygonFTPupilEmulation.pupilEmulationToggle), "Pupil Emulation"));
+            toggleBody.Add(ToggleWithName(nameof(PawlygonFTPupilEmulation.pupilTrackingToggle), nameof(PawlygonFTPupilEmulation.pupilTrackingName),
+                "Pupil Tracking", FTMenu.PupilTrackingName));
+            toggleBody.Add(ToggleWithName(nameof(PawlygonFTPupilEmulation.pupilEmulationToggle), nameof(PawlygonFTPupilEmulation.pupilEmulationName),
+                "Pupil Emulation", FTMenu.PupilEmulationName));
             toggleBody.Add(Field(nameof(PawlygonFTPupilEmulation.menuName), "In Menu"));
             toggleBody.Add(toggleParameters.Element);
             menu.Add(toggleBody);
+        }
+
+        /// <summary>A menu toggle's switch, then what the toggle is called in the menu.</summary>
+        VisualElement ToggleWithName(string toggleProperty, string nameProperty, string label, string fallback)
+        {
+            var row = new VisualElement();
+            row.AddToClassList("ft-toggle-name");
+            var toggle = Field(toggleProperty, label);
+            toggle.AddToClassList("ft-toggle-name__toggle");
+            row.Add(toggle);
+            var name = new TextField { tooltip = $"What the toggle is called in the menu. Empty uses {fallback}." };
+            name.AddToClassList("ft-toggle-name__name");
+            name.BindProperty(serializedObject.FindProperty(nameProperty));
+            row.Add(name);
+            return row;
         }
 
         PropertyField Field(string property, string label)
