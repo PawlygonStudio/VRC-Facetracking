@@ -228,17 +228,23 @@ namespace Pawlygon.FaceTracking.Editor
         /// </summary>
         public static VisualElement LabeledRow(string label, string tooltip, out VisualElement content)
         {
-            // A text field's label is what the Inspector lines up; its own input is hidden and the content takes its place
-            var row = new TextField(label) { tooltip = tooltip, focusable = false };
-            row.AddToClassList(BaseField<string>.alignedFieldUssClassName);
-            row.AddToClassList("ft-labeled-row");
-            var input = row.Q(className: TextField.inputUssClassName);
-            if (input != null) input.style.display = DisplayStyle.None;
-
             content = new VisualElement();
             content.AddToClassList("ft-labeled-row__content");
-            row.Add(content);
+            var row = new FTLabeledRow(label, content) { tooltip = tooltip };
+            row.AddToClassList(BaseField<string>.alignedFieldUssClassName);
+            row.AddToClassList("ft-labeled-row");
             return row;
+        }
+
+        /// <summary>
+        /// A field whose input is any content, the way Unity's Vector3 field holds three number fields. The row has to
+        /// stay focusable: fields inside one that isn't can't take keyboard focus, so they can't be typed in.
+        /// </summary>
+        sealed class FTLabeledRow : BaseField<string>
+        {
+            public FTLabeledRow(string label, VisualElement content) : base(label, content)
+            {
+            }
         }
 
         public static Label Text(string text, params string[] classes)
