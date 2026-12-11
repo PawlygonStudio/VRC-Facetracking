@@ -81,6 +81,21 @@ namespace Pawlygon.FaceTracking.Editor.Tests
         }
 
         [Test]
+        public void FieldsInALabeledRowCanBeTypedIn()
+        {
+            // The menu name fields sit in these rows. In 2.4.0 the row refused keyboard focus, and its fields with it.
+            var row = FTUI.LabeledRow("Level Names", "What each level is called.", out var content);
+            var name = new UnityEngine.UIElements.TextField();
+            var toggle = new UnityEngine.UIElements.Toggle();
+            content.Add(toggle);
+            content.Add(name);
+
+            Assert.That(name.canGrabFocus, Is.True);
+            Assert.That(toggle.canGrabFocus, Is.True);
+            Assert.That(UnityEngine.UIElements.UQueryExtensions.Q<UnityEngine.UIElements.Label>(row).text, Is.EqualTo("Level Names"));
+        }
+
+        [Test]
         public void SetupWarningsSayWhichSettingTheyAreAbout()
         {
             using (var avatar = new TestAvatar())
