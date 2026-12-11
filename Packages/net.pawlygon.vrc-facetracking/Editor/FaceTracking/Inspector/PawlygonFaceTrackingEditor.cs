@@ -140,6 +140,8 @@ namespace Pawlygon.FaceTracking.Editor
 
             // What each level is called in the menu, with how much of the visemes it plays under it
             visemesBody.Add(FTUI.LabeledRow("Level Names", "What each level is called in the Visemes submenu. An empty one uses its own name.", out var levelNames));
+            // Four in a row, or two rows of two when the Inspector is too narrow for the names to show
+            levelNames.RegisterCallback<GeometryChangedEvent>(e => levelNames.EnableInClassList("ft-levels--narrow", e.newRect.width < 210f));
             foreach (var level in FTVisemesPlan.Levels)
             {
                 var percent = Mathf.RoundToInt(FTVisemesPlan.LevelWeight(level) * 100f);

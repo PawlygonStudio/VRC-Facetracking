@@ -293,6 +293,7 @@
 
 .ft-card__header {
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
     min-height: 20px;
     margin-bottom: 3px;
@@ -303,9 +304,11 @@
     flex-grow: 1;
 }
 
+/* Goes under the title, still on the right, when a narrow Inspector has no room for both */
 .ft-card__extras {
     flex-direction: row;
     align-items: center;
+    margin-left: auto;
 }
 
 /* Badges, chips and rows */
@@ -668,6 +671,15 @@
     margin: 0;
 }
 
+.ft-levels--narrow {
+    flex-wrap: wrap;
+}
+
+.ft-levels--narrow > .ft-level {
+    flex-basis: 40%;
+    min-width: 40%;
+}
+
 .ft-level__percent {
     margin: 0;
     padding: 0;
@@ -686,11 +698,13 @@
 .ft-toggle-name__toggle {
     flex-grow: 0;
     flex-shrink: 0;
+    margin: 0;
 }
 
 .ft-toggle-name__name {
     flex-grow: 1;
     flex-shrink: 1;
+    min-width: 0;
     margin: 0 0 0 4px;
 }
 

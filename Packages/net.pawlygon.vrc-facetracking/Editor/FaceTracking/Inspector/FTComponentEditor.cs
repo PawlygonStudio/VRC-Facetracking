@@ -71,7 +71,9 @@ namespace Pawlygon.FaceTracking.Editor
                 issues.Warning("Inside an EditorOnly object, ignored at build.", "EditorOnly objects are removed before the avatar is built.");
             }
 
-            body.SetEnabled(onAvatar);
+            // The settings stay editable in a prefab that isn't on an avatar: that's where a prefab made for others
+            // sets them, like the menu names. There's just nothing to preview there.
+            body.SetEnabled(onAvatar || (avatar == null && IsPrefabWithoutAvatar(Component.transform)));
             if (onAvatar) Refresh(avatar, issues);
 
             issuesView.Update(issues.Key, issues.Render);
@@ -94,10 +96,9 @@ namespace Pawlygon.FaceTracking.Editor
             const string why = "Face tracking is set up on the avatar this component is inside of: the object with the VRC Avatar Descriptor. " +
                                "None of this object's parents has one.";
 
-            // Selected in the Project window, or opened on its own or inside another prefab that isn't an avatar
-            if (EditorUtility.IsPersistent(component) || UnityEditor.SceneManagement.PrefabStageUtility.GetPrefabStage(component.gameObject) != null)
+            if (IsPrefabWithoutAvatar(component))
             {
-                issues.Info("This is a prefab that isn't on an avatar yet. It's set up once it's inside an avatar in a scene.",
+                issues.Info("This is a prefab that isn't on an avatar yet. Its settings can be changed here; what it will do shows once it's inside an avatar in a scene.",
                     "Nothing is wrong with it. " + why);
                 return;
             }
@@ -138,6 +139,12 @@ namespace Pawlygon.FaceTracking.Editor
                     "Unity shows it in the Hierarchy as Missing Prefab. Import the file it came from to get the avatar back.",
                     ("Select", () => Select(broken)));
             }
+        }
+
+        /// <summary>Selected in the Project window, or opened on its own or inside another prefab that isn't an avatar.</summary>
+        static bool IsPrefabWithoutAvatar(UnityEngine.Transform component)
+        {
+            return EditorUtility.IsPersistent(component) || UnityEditor.SceneManagement.PrefabStageUtility.GetPrefabStage(component.gameObject) != null;
         }
 
         protected static void Select(UnityEngine.Object target)

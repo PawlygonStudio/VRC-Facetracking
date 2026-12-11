@@ -66,6 +66,21 @@ namespace Pawlygon.FaceTracking.Editor.Tests
         }
 
         [Test]
+        public void APrefabFileThatIsNotOnAnAvatarIsNotAnError()
+        {
+            // The package's own prefab, as it is when selected in the Project window
+            var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(
+                UnityEditor.AssetDatabase.GUIDToAssetPath("42420136500449ad84ede7b1284015ac"));
+            Assert.That(prefab, Is.Not.Null, "the Pawlygon Face Tracking prefab");
+            var component = prefab.GetComponentInChildren<PawlygonFaceTracking>(true);
+            Assert.That(component, Is.Not.Null);
+
+            var issues = new FTIssues();
+            FTComponentEditor<PawlygonFaceTracking>.AddNotOnAvatar(component.transform, issues);
+            Assert.That(issues.Key, Does.Contain("prefab that isn't on an avatar yet").And.Not.Contain("Not inside an avatar"));
+        }
+
+        [Test]
         public void SetupWarningsSayWhichSettingTheyAreAbout()
         {
             using (var avatar = new TestAvatar())

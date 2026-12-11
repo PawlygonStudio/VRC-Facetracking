@@ -98,15 +98,17 @@ namespace Pawlygon.FaceTracking.Editor
         /// <summary>A menu toggle's switch, then what the toggle is called in the menu.</summary>
         VisualElement ToggleWithName(string toggleProperty, string nameProperty, string label, string fallback)
         {
-            var row = new VisualElement();
-            row.AddToClassList("ft-toggle-name");
-            var toggle = Field(toggleProperty, label);
+            var property = serializedObject.FindProperty(toggleProperty);
+            var row = FTUI.LabeledRow(label, property.tooltip, out var content);
+            content.AddToClassList("ft-toggle-name");
+            var toggle = new Toggle { tooltip = property.tooltip };
             toggle.AddToClassList("ft-toggle-name__toggle");
-            row.Add(toggle);
+            toggle.BindProperty(property);
+            content.Add(toggle);
             var name = new TextField { tooltip = $"What the toggle is called in the menu. Empty uses {fallback}." };
             name.AddToClassList("ft-toggle-name__name");
             name.BindProperty(serializedObject.FindProperty(nameProperty));
-            row.Add(name);
+            content.Add(name);
             return row;
         }
 
